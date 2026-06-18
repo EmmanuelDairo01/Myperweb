@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main class="hero-section">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-greeting">Holla</h1>
+      <h2 class="hero-name">How's it going &nbsp; I'm <%= name.split(' ')[0] %></h2>
+      <p class="hero-tagline">Welcome on this fun journey of me</p>
+      <p class="hero-bio"><%= bio %></p>
+      <a href="/about" class="btn-outline">Want to know More ?</a>
+
+      <div class="social-icons">
+        <a href="<%= social.linkedin %>" target="_blank" aria-label="LinkedIn">
+          <i class="ti ti-brand-linkedin"></i>
+        </a>
+        <a href="<%= social.email %>" aria-label="Email">
+          <i class="ti ti-mail"></i>
+        </a>
+        <a href="<%= social.github %>" target="_blank" aria-label="GitHub">
+          <i class="ti ti-brand-github"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-photos">
+      <div class="photo photo--tall">
+        <img src="/images/photo1.jpg" alt="<%= name %>" onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder')" />
+      </div>
+      <div class="photo photo--short">
+        <img src="/images/photo2.jpg" alt="<%= name %> outdoors" onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder')" />
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main class="exp-section">
+  <div class="container">
+    <p class="section-label">Projects &amp; Experiences</p>
+
+    <div class="projects-list">
+      <% projects.forEach((project, index) => { %>
+        <article class="project-card">
+          <div class="project-card__header">
+            <span class="project-card__icon"><%= project.icon %></span>
+            <h2 class="project-card__title"><%= project.name %></h2>
+            <span class="project-card__number">#<%= String(index + 1).padStart(2, '0') %></span>
+          </div>
+
+          <p class="project-card__desc"><%= project.description %></p>
+
+          <% if (project.note) { %>
+            <p class="project-card__note">&ldquo;<%= project.note %>&rdquo;</p>
+          <% } %>
+
+          <div class="project-card__tools">
+            <span class="tools-label">Stack:</span>
+            <% project.tools.forEach(tool => { %>
+              <span class="tool-tag"><%= tool %></span>
+            <% }) %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,386 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #BDD7F0;
+  --bg-card: rgba(255, 255, 255, 0.3);
+  --bg-card-hover: rgba(255, 255, 255, 0.45);
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --text-muted: #555555;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --tag-bg: rgba(0, 0, 0, 0.09);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.65;
+}
+
+.nav-links a.active {
+  border-bottom-color: var(--text-primary);
+}
+
+/* ===== Shared Layout ===== */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ===== Hero / Home ===== */
+.hero-section {
+  flex: 1;
+  padding: 3rem 2rem;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hero-greeting {
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.hero-name {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+}
+
+.hero-tagline {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.hero-bio {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 560px;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: 1.5px solid var(--text-primary);
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  align-items: center;
+}
+
+.social-icons a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.social-icons a:hover {
+  opacity: 0.55;
+}
+
+.social-icons i {
+  font-size: 30px;
+}
+
+/* ===== Hero Photos ===== */
+.hero-photos {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.75rem;
+  width: 300px;
+}
+
+.photo {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #a8c8e0;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo--tall {
+  height: 240px;
+}
+
+.photo--short {
+  height: 200px;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6a9ab0;
+  font-size: 14px;
+}
+
+/* ===== About Page ===== */
+.about-section {
+  flex: 1;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.about-intro h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.about-intro p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-group__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag {
+  background: var(--tag-bg);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* ===== Experiences Page ===== */
+.exp-section {
+  flex: 1;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  transition: background 0.2s;
+}
+
+.project-card:hover {
+  background: var(--bg-card-hover);
+}
+
+.project-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.project-card__icon {
+  font-size: 20px;
+}
+
+.project-card__title {
+  font-size: 17px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.project-card__number {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.project-card__desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.project-card__note {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  border-left: 2px solid rgba(0, 0, 0, 0.2);
+  padding-left: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.project-card__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tools-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.tool-tag {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 0.5px solid var(--border);
+  margin-top: auto;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photos {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .photo--tall,
+  .photo--short {
+    height: 200px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-greeting {
+    font-size: 42px;
+  }
+
+  .hero-name {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .hero-section,
+  .container {
+    padding: 2rem 1.25rem;
+  }
+}

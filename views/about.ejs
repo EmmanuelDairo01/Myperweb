@@ -1,0 +1,63 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main class="about-section">
+  <div class="container">
+    <p class="section-label">Who exactly is <%= name.toUpperCase() %></p>
+
+    <div class="about-grid">
+
+      <div class="about-intro">
+        <h2>Hey there!</h2>
+        <p>
+          I'm a <%= title %> at the <%= university %> with a passion for building
+          impactful digital experiences. I thrive at the intersection of design and
+          engineering — whether it's architecting a backend API or crafting a clean UI.
+        </p>
+        <p>Beyond coding, I'm curious, driven, and always looking for new challenges.</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3 class="skill-group__title">Programming languages</h3>
+          <div class="tags">
+            <% skills.languages.forEach(lang => { %>
+              <span class="tag"><%= lang %></span>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group__title">Tools &amp; frameworks</h3>
+          <div class="tags">
+            <% skills.tools.forEach(tool => { %>
+              <span class="tag"><%= tool %></span>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group__title">Databases</h3>
+          <div class="tags">
+            <% skills.databases.forEach(db => { %>
+              <span class="tag"><%= db %></span>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group__title">Concepts</h3>
+          <div class="tags">
+            <% skills.concepts.forEach(concept => { %>
+              <span class="tag"><%= concept %></span>
+            <% }) %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
